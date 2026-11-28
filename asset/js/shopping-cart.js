@@ -78,7 +78,7 @@ const showCurrentOrder = () => {
     "flex-1 py-2 rounded-xl text-sm font-medium transition-all bg-primary text-background";
   pastOrdersBtn.className =
     "flex-1 py-2 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
-  showCurrentOrderProduct();
+  showCurrentOrderProduct(cart);
 };
 
 const showPastOrders = async () => {
@@ -256,16 +256,18 @@ window.reOrder = (orderProducts) => {
   });
 
   if (missingInCart.length) {
-    cart = [...cart, ...missingInCart];
-    saveCartInLocalStorage(cart);
+    let newCart = [...cart, ...missingInCart];
+    saveCartInLocalStorage(newCart);
+    showCurrentOrder();
+    showCurrentOrderProduct(newCart);
   }
 };
 
-const showCurrentOrderProduct = () => {
+const showCurrentOrderProduct = (cartProducts) => {
   currentOrderContent.textContent = "";
 
-  if (cart.length) {
-    cart.forEach((product) => {
+  if (cartProducts.length) {
+    cartProducts.forEach((product) => {
       currentOrderContent.insertAdjacentHTML(
         "beforeend",
         `
@@ -342,7 +344,7 @@ window.deleteProductFromCart = (productId, productSize) => {
     return product.id === productId && productSize === product.size;
   });
   cart.splice(findProduct, 1);
-  showCurrentOrderProduct();
+  showCurrentOrderProduct(cart);
   saveCartInLocalStorage(cart);
   showShoppingCartModal();
 };
@@ -359,7 +361,7 @@ window.increaseNumberProductCart = (productId, productSize) => {
   }
 
   findProduct.quantity = count;
-  showCurrentOrderProduct();
+  showCurrentOrderProduct(cart);
   saveCartInLocalStorage(cart);
   calculatingTotalPrice();
 };
@@ -376,7 +378,7 @@ window.reductionNumberProductCart = (productId, productSize) => {
   }
 
   findProduct.quantity = count;
-  showCurrentOrderProduct();
+  showCurrentOrderProduct(cart);
   saveCartInLocalStorage(cart);
   calculatingTotalPrice();
 };
@@ -592,7 +594,7 @@ const finallyCheckout = async () => {
 
         localStorage.clear();
         cart.splice(0, cart.length);
-        showCurrentOrderProduct();
+        showCurrentOrderProduct(cart);
         hideCheckoutModal();
         showAccessModal(
           "circle-check-big",
