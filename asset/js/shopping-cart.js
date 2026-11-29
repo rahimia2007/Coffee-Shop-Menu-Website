@@ -4,9 +4,8 @@ import {
   executeOrLogin,
   isSignIn,
   saveCartInLocalStorage,
+  cart,
 } from "./utils.js";
-
-import { cart } from "./product-page-modal.js";
 
 const openCartBtn = document.getElementById("open-cart-btn");
 const shoppingCartModal = document.getElementById("shopping-cart-modal");
@@ -78,7 +77,7 @@ const showCurrentOrder = () => {
     "flex-1 py-2 rounded-xl text-sm font-medium transition-all bg-primary text-background";
   pastOrdersBtn.className =
     "flex-1 py-2 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
-  showCurrentOrderProduct(cart);
+  showCurrentOrderProduct();
 };
 
 const showPastOrders = async () => {
@@ -256,18 +255,20 @@ window.reOrder = (orderProducts) => {
   });
 
   if (missingInCart.length) {
-    let newCart = [...cart, ...missingInCart];
-    saveCartInLocalStorage(newCart);
+    missingInCart.forEach((product) => {
+      cart.push(product);
+    });
+    saveCartInLocalStorage(cart);
     showCurrentOrder();
-    showCurrentOrderProduct(newCart);
+    showCurrentOrderProduct();
   }
 };
 
-const showCurrentOrderProduct = (cartProducts) => {
+const showCurrentOrderProduct = () => {
   currentOrderContent.textContent = "";
 
-  if (cartProducts.length) {
-    cartProducts.forEach((product) => {
+  if (cart.length) {
+    cart.forEach((product) => {
       currentOrderContent.insertAdjacentHTML(
         "beforeend",
         `
@@ -344,7 +345,7 @@ window.deleteProductFromCart = (productId, productSize) => {
     return product.id === productId && productSize === product.size;
   });
   cart.splice(findProduct, 1);
-  showCurrentOrderProduct(cart);
+  showCurrentOrderProduct();
   saveCartInLocalStorage(cart);
   showShoppingCartModal();
 };
@@ -361,7 +362,7 @@ window.increaseNumberProductCart = (productId, productSize) => {
   }
 
   findProduct.quantity = count;
-  showCurrentOrderProduct(cart);
+  showCurrentOrderProduct();
   saveCartInLocalStorage(cart);
   calculatingTotalPrice();
 };
@@ -378,7 +379,7 @@ window.reductionNumberProductCart = (productId, productSize) => {
   }
 
   findProduct.quantity = count;
-  showCurrentOrderProduct(cart);
+  showCurrentOrderProduct();
   saveCartInLocalStorage(cart);
   calculatingTotalPrice();
 };
@@ -594,7 +595,7 @@ const finallyCheckout = async () => {
 
         localStorage.clear();
         cart.splice(0, cart.length);
-        showCurrentOrderProduct(cart);
+        showCurrentOrderProduct();
         hideCheckoutModal();
         showAccessModal(
           "circle-check-big",

@@ -2,6 +2,7 @@ import {
   productFetch,
   saveCartInLocalStorage,
   getCartFromLocalStorage,
+  cart,
 } from "./utils.js";
 
 const productModal = document.getElementById("product-modal");
@@ -24,7 +25,6 @@ const addToCartBtn = document.getElementById("add-to-cart-btn");
 const addToCartTotalPrice = document.getElementById("add-to-cart-total-price");
 const sizeBtns = document.querySelectorAll("#size-btn-wrapper button");
 
-let cart = getCartFromLocalStorage() ?? [];
 let productSize = "Regular";
 let productIdShow = null;
 

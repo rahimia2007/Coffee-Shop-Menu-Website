@@ -73,6 +73,9 @@ const getCartFromLocalStorage = () => {
 const saveCartInLocalStorage = (cart) => {
   localStorage.setItem("cart", JSON.stringify(cart));
 };
+
+let cart = getCartFromLocalStorage() ?? [];
+
 export {
   productFetch,
   showAccessModal,
@@ -82,4 +85,5 @@ export {
   loadingHandler,
   saveCartInLocalStorage,
   getCartFromLocalStorage,
+  cart,
 };
