@@ -49,7 +49,7 @@ window.showProductModal = (productId) => {
     "onclick",
     `addToCart(${JSON.stringify(findProduct)})`,
   );
-  addToCartTotalPrice.textContent = findProduct.price;
+  addToCartTotalPrice.textContent = findProduct.price.toFixed(2);
 
   sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
@@ -69,8 +69,9 @@ const increaseNumberProductPage = () => {
   const productPrice = Number(productPagePrice.textContent);
   if (productPageNumber.textContent <= 9) {
     productPageNumber.textContent = Number(productPageNumber.textContent) + 1;
-    addToCartTotalPrice.textContent =
-      productPrice * Number(productPageNumber.textContent);
+    addToCartTotalPrice.textContent = (
+      productPrice * Number(productPageNumber.textContent)
+    ).toFixed(2);
   }
 };
 
@@ -78,8 +79,9 @@ const reductionNumberProductPage = () => {
   const productPrice = Number(productPagePrice.textContent);
   if (productPageNumber.textContent != 1) {
     productPageNumber.textContent = Number(productPageNumber.textContent) - 1;
-    addToCartTotalPrice.textContent =
-      productPrice * Number(productPageNumber.textContent);
+    addToCartTotalPrice.textContent = (
+      productPrice * Number(productPageNumber.textContent)
+    ).toFixed(2);
   }
 };
 
