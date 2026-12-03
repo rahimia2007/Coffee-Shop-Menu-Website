@@ -49,7 +49,8 @@ window.showProductModal = (productId) => {
     "onclick",
     `addToCart(${JSON.stringify(findProduct)})`,
   );
-  addToCartTotalPrice.textContent = findProduct.price.toFixed(2);
+
+  addToCartTotalPrice.textContent = Number(findProduct.price).toFixed(2);
 
   sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
