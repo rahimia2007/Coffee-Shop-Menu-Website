@@ -118,7 +118,17 @@ productPageBg.addEventListener("click", hideProductModal);
 productPageIncreaseBtn.addEventListener("click", increaseNumberProductPage);
 productPageReductionBtn.addEventListener("click", reductionNumberProductPage);
 sizeBtns.forEach((sizeBtn) => {
-  sizeBtn.addEventListener("click", () => {
+  sizeBtn.addEventListener("click", async () => {
+    let showProduct = products.find((product) => product.id == productIdShow);
+
+    if (sizeBtn.textContent.includes("Small")) {
+      addToCartTotalPrice.textContent = (showProduct.price - 0.5).toFixed(2);
+    } else if (sizeBtn.textContent.includes("Large")) {
+      addToCartTotalPrice.textContent = (+showProduct.price + 0.75).toFixed(2);
+    } else {
+      addToCartTotalPrice.textContent = Number(showProduct.price).toFixed(2);
+    }
+
     sizeBtns.forEach((sizeBtn) => {
       sizeBtn.className =
         "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text cursor-pointer";

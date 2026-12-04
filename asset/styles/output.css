@@ -606,10 +606,6 @@
     --tw-translate-x: 100%;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .-translate-y-52 {
-    --tw-translate-y: calc(var(--spacing) * -52);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
   .-translate-y-96 {
     --tw-translate-y: calc(var(--spacing) * -96);
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -1062,9 +1058,6 @@
   }
   .pt-2 {
     padding-top: calc(var(--spacing) * 2);
-  }
-  .pt-2\.5 {
-    padding-top: calc(var(--spacing) * 2.5);
   }
   .pt-3 {
     padding-top: calc(var(--spacing) * 3);
