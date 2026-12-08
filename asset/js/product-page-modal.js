@@ -96,13 +96,21 @@ window.addToCart = (product) => {
     );
   });
 
+  let productPrice = product.price;
+
+  if (productSize === "Small") {
+    productPrice = +product.price - 0.5;
+  } else if (productSize === "Large") {
+    productPrice = +product.price + 0.75;
+  }
+
   if (isInCart) {
     cart[count - 1].quantity = productPageNumber.textContent;
   } else {
     const newProduct = {
       id: product.id,
       name: product.name,
-      price: product.price,
+      price: Number(productPrice).toFixed(2),
       image_url: product.image_url,
       quantity: productPageNumber.textContent,
       size: productSize,
