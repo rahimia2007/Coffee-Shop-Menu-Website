@@ -183,7 +183,7 @@ const showPastOrders = async () => {
                     });
                     return `
                     <div class="flex justify-between text-xs">
-                      <span class="text-secondary-text">${productOrder.quantity}x ${forThisProducts.name}</span>
+                      <span class="text-secondary-text">${productOrder.quantity}x ${forThisProducts.name} <span class="text-secondary-text/50">(${productOrder.size})</span></span>
                       <span class="font-dmmono text-primary-text">$${+productOrder.unit_price * +productOrder.quantity}</span>
                     </div>
                     `;
