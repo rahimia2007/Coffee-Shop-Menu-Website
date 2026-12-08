@@ -123,10 +123,13 @@ sizeBtns.forEach((sizeBtn) => {
 
     if (sizeBtn.textContent.includes("Small")) {
       addToCartTotalPrice.textContent = (showProduct.price - 0.5).toFixed(2);
+      productSize = "Small";
     } else if (sizeBtn.textContent.includes("Large")) {
       addToCartTotalPrice.textContent = (+showProduct.price + 0.75).toFixed(2);
+      productSize = "Large";
     } else {
       addToCartTotalPrice.textContent = Number(showProduct.price).toFixed(2);
+      productSize = "Regular";
     }
 
     sizeBtns.forEach((sizeBtn) => {
@@ -136,7 +139,6 @@ sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
       "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background cursor-pointer";
 
-    productSize = sizeBtn.textContent.trim();
     showProductCount();
   });
 });
