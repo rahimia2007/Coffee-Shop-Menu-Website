@@ -296,7 +296,7 @@ const showCurrentOrderProduct = () => {
               >
                 <button
                   onclick="increaseNumberProductCart('${product.id}','${product.size}')"
-                  class="w-6 h-6 flex items-center justify-center transition-opacity hover:opacity-60 text-secondary-text cursor-pointer"
+                  class="w-6 h-6 flex items-center justify-center transition-opacity hover:opacity-60 text-secondary-text"
                 >
                   <i data-lucide="plus" class="w-3 h-3"></i>
                 </button>
@@ -307,7 +307,7 @@ const showCurrentOrderProduct = () => {
                 >
                 <button
                   onclick="reductionNumberProductCart('${product.id}','${product.size}')"
-                  class="w-6 h-6 flex items-center justify-center transition-opacity hover:opacity-60 text-secondary-text cursor-pointer"
+                  class="w-6 h-6 flex items-center justify-center transition-opacity hover:opacity-60 text-secondary-text"
                 >
                   <i data-lucide="minus" class="w-3 h-3"></i>
                 </button>
@@ -319,7 +319,7 @@ const showCurrentOrderProduct = () => {
               />
               <button
               onclick="deleteProductFromCart('${product.id}','${product.size}')"
-                class="w-6 h-6 flex items-center justify-center text-placeholders transition-opacity hover:opacity-60 cursor-pointer"
+                class="w-6 h-6 flex items-center justify-center text-placeholders transition-opacity hover:opacity-60"
               >
                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
               </button>
@@ -394,7 +394,7 @@ window.calculatingTotalPrice = () => {
 
 const showCheckoutModal = () => {
   checkoutBtn.className =
-    "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25";
+    "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25 !cursor-not-allowed";
 
   checkoutModal.classList.remove("hidden");
 
@@ -439,7 +439,7 @@ const changeToDineIn = () => {
   showTablesInList();
 
   checkoutBtn.className =
-    "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25";
+    "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25 !cursor-not-allowed";
 
   taxAmount = 0;
 
@@ -460,7 +460,7 @@ const changeToTakeout = () => {
   takeoutInput.classList.remove("hidden");
 
   checkoutBtn.className =
-    "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25";
+    "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25 !cursor-not-allowed";
 
   taxAmount = 8.75;
 
@@ -627,12 +627,12 @@ const finallyCheckout = async () => {
 };
 
 const activeCheckoutBtn = () => {
-  if (dineInInput.value || takeoutInput.value.trim()) {
+  if (dineInInput.value !== "" || takeoutInput.value.trim() !== "") {
     checkoutBtn.className =
-      "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-background bg-primary cursor-pointer";
+      "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-background bg-primary";
   } else {
     checkoutBtn.className =
-      "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25";
+      "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25 !cursor-not-allowed";
   }
 };
 

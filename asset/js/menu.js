@@ -79,7 +79,7 @@ window.showProduct = (categoryId) => {
             >
             <button
                 onclick='showProductModal("${product.id}")'
-                class="text-xs px-3 py-1.5 rounded-full font-medium transition-all hover:opacity-80 bg-primary/15 text-primary border border-primary/25 cursor-pointer"
+                class="text-xs px-3 py-1.5 rounded-full font-medium transition-all hover:opacity-80 bg-primary/15 text-primary border border-primary/25"
             >
                 +add
             </button>
@@ -97,7 +97,7 @@ const showCategories = (categories, categoryId) => {
     categoriesContainer.insertAdjacentHTML(
       "beforeend",
       `
-      <button onclick="showProduct('${category.id}')" class="${categoryId === category.id ? "px-4 py-2 rounded-full text-sm font-medium transition-all bg-primary text-background cursor-pointer" : "px-4 py-2 rounded-full text-sm font-medium transition-all bg-transparent text-secondary-text border border-primary/15 hover:bg-primary hover:text-background cursor-pointer"}">
+      <button onclick="showProduct('${category.id}')" class="${categoryId === category.id ? "px-4 py-2 rounded-full text-sm font-medium transition-all bg-primary text-background" : "px-4 py-2 rounded-full text-sm font-medium transition-all bg-transparent text-secondary-text border border-primary/15 hover:bg-primary hover:text-background"}">
         ${category.name}
       </button>
       `,
@@ -109,10 +109,10 @@ const showCategories = (categories, categoryId) => {
     btn.addEventListener("click", () => {
       categoryBtns.forEach((btn) => {
         btn.className =
-          "px-4 py-2 rounded-full text-sm font-medium transition-all bg-transparent text-secondary-text border border-primary/15 hover:bg-primary hover:text-background cursor-pointer";
+          "px-4 py-2 rounded-full text-sm font-medium transition-all bg-transparent text-secondary-text border border-primary/15 hover:bg-primary hover:text-background";
       });
       btn.className =
-        "px-4 py-2 rounded-full text-sm font-medium transition-all bg-primary text-background cursor-pointer";
+        "px-4 py-2 rounded-full text-sm font-medium transition-all bg-primary text-background";
 
       window.history.replaceState(
         null,

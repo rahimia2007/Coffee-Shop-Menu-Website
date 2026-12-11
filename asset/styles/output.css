@@ -74,7 +74,7 @@
     --color-secondary-text: #c4b49a;
     --color-placeholders: #8a7a6a;
     --about-shadow: rgb(248, 113, 113) 0px 0px 8px;
-    --about-shadow-open: rgb(5,106,42) 0px 0px 8px;
+    --about-shadow-open: rgb(5, 106, 42) 0px 0px 8px;
   }
 }
 @layer base {
@@ -647,6 +647,21 @@
   }
   .animate-spin {
     animation: var(--animate-spin);
+  }
+  .\!cursor-none {
+    cursor: none !important;
+  }
+  .\!cursor-not-allowed {
+    cursor: not-allowed !important;
+  }
+  .cursor-alias {
+    cursor: alias;
+  }
+  .cursor-none {
+    cursor: none;
+  }
+  .cursor-not-allowed {
+    cursor: not-allowed;
   }
   .cursor-pointer {
     cursor: pointer;
@@ -1284,12 +1299,6 @@
   .text-secondary-text {
     color: var(--color-secondary-text);
   }
-  .text-secondary-text\/9 {
-    color: color-mix(in srgb, #c4b49a 9%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-secondary-text) 9%, transparent);
-    }
-  }
   .text-secondary-text\/50 {
     color: color-mix(in srgb, #c4b49a 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1322,9 +1331,6 @@
   }
   .opacity-60 {
     opacity: 60%;
-  }
-  .opacity-90 {
-    opacity: 90%;
   }
   .opacity-100 {
     opacity: 100%;
@@ -1442,6 +1448,12 @@
     .hover\:-translate-y-1:hover {
       --tw-translate-y: calc(var(--spacing) * -1);
       translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+    .hover\:scale-9:hover {
+      --tw-scale-x: 9%;
+      --tw-scale-y: 9%;
+      --tw-scale-z: 9%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
     }
     .hover\:scale-95:hover {
       --tw-scale-x: 95%;
@@ -1625,6 +1637,11 @@
   }
   .p {
     color: #8a7a6a;
+  }
+}
+@layer base {
+  a, button {
+    cursor: pointer;
   }
 }
 @property --tw-translate-x {

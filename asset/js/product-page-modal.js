@@ -54,11 +54,11 @@ window.showProductModal = (productId) => {
 
   sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
-      "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text cursor-pointer";
+      "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
   });
 
   sizeBtns[1].className =
-    "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background cursor-pointer";
+    "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background";
   showProductCount();
 };
 
@@ -142,10 +142,10 @@ sizeBtns.forEach((sizeBtn) => {
 
     sizeBtns.forEach((sizeBtn) => {
       sizeBtn.className =
-        "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text cursor-pointer";
+        "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
     });
     sizeBtn.className =
-      "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background cursor-pointer";
+      "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background";
 
     showProductCount();
   });
