@@ -83,6 +83,8 @@ Coffee-Shop-Menu-Website/
 │       └── output.css
 │
 ├── public/
+│   ├── menu.html
+│   └── our-story.html
 │
 ├── index.html
 ├── package.json
