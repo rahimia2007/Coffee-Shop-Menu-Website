@@ -2,7 +2,7 @@
 
 A modern and responsive coffee shop website built with **HTML, Vanilla JavaScript, and Tailwind CSS 4**. This project provides an interactive coffee shop experience where users can explore the menu, view product details, manage their shopping cart, create an account, and complete their orders.
 
-🔗 **[Live Demo](cofeshopmenu.m.ihweb.ir)**
+🔗 **[Live Demo](http://cofeshopmenu.m.ihweb.ir/)**
 
 ---
 
