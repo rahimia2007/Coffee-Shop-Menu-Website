@@ -30,6 +30,7 @@ let productIdShow = null;
 
 const products = await productFetch();
 
+// Finding a product and displaying its information in a modal.
 window.showProductModal = (productId) => {
   productSize = "Regular";
   productIdShow = productId;
@@ -66,6 +67,7 @@ const hideProductModal = () => {
   productModal.classList.add("hidden");
 };
 
+// Increase product quantity in the shopping cart
 const increaseNumberProductPage = () => {
   const productPrice = Number(productPagePrice.textContent);
   if (productPageNumber.textContent <= 9) {
@@ -76,6 +78,7 @@ const increaseNumberProductPage = () => {
   }
 };
 
+// Decrease product quantity in the shopping cart
 const reductionNumberProductPage = () => {
   const productPrice = Number(productPagePrice.textContent);
   if (productPageNumber.textContent != 1) {
@@ -86,6 +89,7 @@ const reductionNumberProductPage = () => {
   }
 };
 
+// Checking for the product's presence in the shopping cart, and adding or updating it.
 window.addToCart = (product) => {
   let count = 0;
   const isInCart = cart.some((productInCart) => {

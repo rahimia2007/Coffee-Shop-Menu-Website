@@ -53,6 +53,7 @@ let taxAmount = 0;
 let productLength = 0;
 let totalPrice = 0;
 
+// Open the shopping cart and view current orders
 const showShoppingCartModal = () => {
   shoppingCartModal.classList.remove("invisible");
   shoppingCartModal.classList.remove("pointer-events-none");
@@ -80,6 +81,7 @@ const showCurrentOrder = () => {
   showCurrentOrderProduct();
 };
 
+// Retrieving and displaying the user's previous orders from Supabase
 const showPastOrders = async () => {
   pastOrdersContent.classList.remove("hidden");
   currentOrderContent.classList.add("hidden");
@@ -227,6 +229,7 @@ const showPastOrders = async () => {
   lucide.createIcons();
 };
 
+// Expand and collapse details of past orders
 window.openAccordion = (orderId) => {
   const orderContent = document.getElementById(`order-${orderId}`);
   const pastOrderAccordionIcon = document.getElementById(
@@ -247,6 +250,7 @@ window.openAccordion = (orderId) => {
   }
 };
 
+// Adding products from a previous order to the current shopping cart
 window.reOrder = (orderProducts) => {
   const missingInCart = orderProducts.filter((orderProduct) => {
     return !cart.some((cartproduct) => {
@@ -264,6 +268,7 @@ window.reOrder = (orderProducts) => {
   }
 };
 
+// View current products in the shopping cart
 const showCurrentOrderProduct = () => {
   currentOrderContent.textContent = "";
 
@@ -340,6 +345,7 @@ const showCurrentOrderProduct = () => {
   }
 };
 
+// Remove product from shopping cart
 window.deleteProductFromCart = (productId, productSize) => {
   const findProduct = cart.findIndex((product) => {
     return product.id === productId && productSize === product.size;
@@ -350,6 +356,7 @@ window.deleteProductFromCart = (productId, productSize) => {
   showShoppingCartModal();
 };
 
+// Increasing the number of products with a specific limit
 window.increaseNumberProductCart = (productId, productSize) => {
   const productCartQuantity = document.getElementById(`product-cart-quantity`);
   const findProduct = cart.find((product) => {
@@ -367,6 +374,7 @@ window.increaseNumberProductCart = (productId, productSize) => {
   calculatingTotalPrice();
 };
 
+// Reducing the number of products with a specific limit
 window.reductionNumberProductCart = (productId, productSize) => {
   const productCartQuantity = document.getElementById(`product-cart-quantity`);
   const findProduct = cart.find((product) => {
@@ -384,6 +392,7 @@ window.reductionNumberProductCart = (productId, productSize) => {
   calculatingTotalPrice();
 };
 
+// Calculate the total price of the shopping cart
 window.calculatingTotalPrice = () => {
   totalPrice = 0;
   cart.forEach((product) => {
@@ -424,6 +433,7 @@ const hideCheckoutModal = () => {
   dineInInput.value = "";
 };
 
+// Changing the order method to dine-in
 const changeToDineIn = () => {
   dineInBtn.className =
     "flex flex-col items-center gap-2.5 py-5 rounded-2xl border transition-all text-primary bg-primary/12 border-primary cursor-pointer";
@@ -448,6 +458,7 @@ const changeToDineIn = () => {
   checkoutBtn.innerHTML = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
 };
 
+// Change the ordering method to takeout.
 const changeToTakeout = () => {
   takeoutBtn.className =
     "flex flex-col items-center gap-2.5 py-5 rounded-2xl border transition-all text-primary bg-primary/12 border-primary cursor-pointer";
@@ -472,6 +483,7 @@ const changeToTakeout = () => {
   showTablesInList();
 };
 
+// Retrieve and display empty tables
 const showTablesInList = async () => {
   const tableResponse = await fetch(
     "https://bqpbxsyxslyednegacov.supabase.co/rest/v1/tables?select=*",
@@ -514,6 +526,7 @@ const l = async () => {
 };
 l();
 
+// Recording order information and its products in the database
 const finallyCheckout = async () => {
   let deliveryDetails = null;
   if (takeoutInput.value.trim() || dineInInput.value) {

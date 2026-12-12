@@ -7,6 +7,7 @@ const accessModalDescription = document.getElementById(
   "access-modal-description",
 );
 
+// Retrieve information for all products
 const productFetch = async () => {
   const productResponse = await fetch(
     "https://bqpbxsyxslyednegacov.supabase.co/rest/v1/products?select=*",
@@ -20,6 +21,7 @@ const productFetch = async () => {
   return await productResponse.json();
 };
 
+// Display a temporary message to the user
 const showAccessModal = (icon, title, description) => {
   accessModalIcon.innerHTML = `<i data-lucide=${icon} class='w-8 h-8 text-primary'></i>`;
   lucide.createIcons();
@@ -32,6 +34,7 @@ const showAccessModal = (icon, title, description) => {
   }, 3000);
 };
 
+// Checking user login status
 const isSignIn = () => {
   const userIdCookies = document.cookie.split("; ");
   let userId = null;
@@ -50,6 +53,7 @@ const logoutHandler = () => {
   location.href = "";
 };
 
+// To check whether or not the user is logged in
 const executeOrLogin = (callback) => {
   if (isSignIn()) {
     callback();
@@ -63,6 +67,7 @@ const loadingHandler = () => {
   loading.classList.add("hidden");
 };
 
+// Recovering a saved shopping cart
 const getCartFromLocalStorage = () => {
   const data = JSON.parse(localStorage.getItem("cart"));
   if (data) {
@@ -70,10 +75,12 @@ const getCartFromLocalStorage = () => {
   }
 };
 
+// Save cart changes
 const saveCartInLocalStorage = (cart) => {
   localStorage.setItem("cart", JSON.stringify(cart));
 };
 
+// This shopping cart should be used everywhere.
 let cart = getCartFromLocalStorage() ?? [];
 
 export {
