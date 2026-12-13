@@ -46,6 +46,7 @@ const checkoutFooterProductLength = document.getElementById(
 );
 const tax = document.getElementById("tax");
 
+// Fetches product data to display product details in the cart and order history.
 const products = await productFetch();
 
 let taxAmount = 0;
@@ -64,6 +65,7 @@ const showShoppingCartModal = () => {
   calculatingTotalPrice();
 };
 
+// Closes the shopping cart modal.
 const hideShoppingCartModal = () => {
   shoppingCartModal.classList.add("invisible");
   shoppingCartModal.classList.add("pointer-events-none");
@@ -71,6 +73,7 @@ const hideShoppingCartModal = () => {
   shoppingCartContent.classList.add("translate-x-full");
 };
 
+// Switches the cart view to the current order and updates the active tab.
 const showCurrentOrder = () => {
   pastOrdersContent.classList.add("hidden");
   currentOrderContent.classList.remove("hidden");
@@ -401,6 +404,7 @@ window.calculatingTotalPrice = () => {
   totalPriceEl.textContent = `$${totalPrice.toFixed(2)}`;
 };
 
+// Opens the checkout modal and calculates the order summary.
 const showCheckoutModal = () => {
   checkoutBtn.className =
     "w-full py-4 rounded-xl font-semibold text-sm transition-all active:scale-95 text-placeholders bg-primary/25 !cursor-not-allowed";
@@ -427,6 +431,7 @@ const showCheckoutModal = () => {
   showTablesInList();
 };
 
+// Closes the checkout modal and resets the checkout input fields.
 const hideCheckoutModal = () => {
   checkoutModal.classList.add("hidden");
   takeoutInput.value = "";
@@ -518,13 +523,6 @@ const showTablesInList = async () => {
     );
   }
 };
-
-const l = async () => {
-  let deliveryDetails = {
-    table_id: "c0cc737a-d5e3-4db1-9ac7-12bd9b25ab30",
-  };
-};
-l();
 
 // Recording order information and its products in the database
 const finallyCheckout = async () => {
@@ -639,6 +637,8 @@ const finallyCheckout = async () => {
   }
 };
 
+// Updates the checkout button state based on whether the required
+// table number or delivery address has been provided.
 const activeCheckoutBtn = () => {
   if (dineInInput.value !== "" || takeoutInput.value.trim() !== "") {
     checkoutBtn.className =

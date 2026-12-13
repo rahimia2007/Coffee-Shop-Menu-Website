@@ -22,6 +22,8 @@ const createAccountConfirmPassword = document.getElementById(
   "create-account-confirm-password",
 );
 
+// Opens the authentication modal and displays the sign-in section.
+// Also closes the mobile navigation menu if it is open.
 const showSignInModal = () => {
   signInModal.classList.remove("hidden");
 
@@ -45,10 +47,12 @@ const showSignInModal = () => {
   showsignInSection();
 };
 
+// Closes the authentication modal.
 const hideSignInModal = () => {
   signInModal.classList.add("hidden");
 };
 
+// Displays the sign-in form and resets its input fields.
 const showsignInSection = () => {
   signInTabBtn.className =
     "flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all bg-primary text-background";
@@ -62,6 +66,7 @@ const showsignInSection = () => {
   signInPassword ? (signInPassword.value = "") : null;
 };
 
+// Displays the account creation form and resets its input fields.
 const showCreateAccountSection = () => {
   createAccountTabBtn.className =
     "flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all bg-primary text-background";

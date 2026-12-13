@@ -9,6 +9,8 @@ const openClosedStatusCircle = document.getElementById(
 );
 const openClosedStatusText = document.getElementById("open-closed-status-text");
 
+// Defines the coffee shop's weekly working hours and highlights the current day.
+// Updates the shop's status when it is currently open.
 const weekDaysHandeler = (() => {
   const weekDays = [
     { name: "Saturday", workingHoursStart: 8, workingHoursEnd: 22 },
@@ -44,7 +46,11 @@ const weekDaysHandeler = (() => {
   });
 })();
 
+// Stores the products retrieved from the database.
 let products = [];
+
+// Fetches products and categories when the page loads.
+// Renders category cards and best-selling products on the homepage.
 window.addEventListener("load", async () => {
   try {
     products = await productFetch();
@@ -62,6 +68,7 @@ window.addEventListener("load", async () => {
     const categoriesData = await categoriesResponse.json();
     let categoriesProduct = [];
 
+    // Filters products belonging to the current category.
     categoriesData.forEach((category) => {
       categoriesProduct = products.filter((product) => {
         return category.id === product.category_id;
@@ -88,9 +95,12 @@ window.addEventListener("load", async () => {
       categoriesProduct = [];
     });
 
+    // Selects products marked as best sellers.
     const bestSellerProducts = products.filter(
       (product) => product.is_best_seller === true,
     );
+
+    // Renders the best-selling product cards on the homepage.
     bestSellerProducts.forEach((product) => {
       bestSellersContainer.insertAdjacentHTML(
         "beforeend",

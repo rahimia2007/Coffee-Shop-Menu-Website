@@ -48,6 +48,7 @@ const isSignIn = () => {
   return userId;
 };
 
+// Clears the user's authentication cookie
 const logoutHandler = () => {
   document.cookie = `userId=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
   location.href = "";
@@ -62,6 +63,7 @@ const executeOrLogin = (callback) => {
   }
 };
 
+// Hides the initial loading screen after the page content is ready.
 const loadingHandler = () => {
   const loading = document.getElementById("loading");
   loading.classList.add("hidden");

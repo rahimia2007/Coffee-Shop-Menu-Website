@@ -25,6 +25,7 @@ const fullNameRejex = /^[A-Za-z]+(?:\s+[A-Za-z]+)+$/;
 const emailRejex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
 const passwordRejex = /^[A-Za-z0-9]{6,}$/;
 
+// Handles user sign-in by validating credentials and checking them against the database.
 const signIn = async () => {
   const signInEmailValue = signInEmail.value.trim();
   const signInPasswordValue = signInPassword.value.trim();
@@ -80,6 +81,7 @@ const signIn = async () => {
   }
 };
 
+// Handles account creation by validating the form data and sending a new user record to Supabase.
 const createAccount = async () => {
   const createAccountFullNameValue = createAccountFullName.value.trim();
   const createAccountEmailValue = createAccountEmail.value.trim();

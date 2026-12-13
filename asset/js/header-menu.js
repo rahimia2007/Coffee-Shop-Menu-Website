@@ -17,6 +17,7 @@ const userMobileSignInInfo = document.getElementById(
   "user-mobile-sign-in-info",
 );
 
+// Handles opening and closing the mobile navigation menu.
 const menuHandler = () => {
   if (mobileNav.className.includes("opacity-0")) {
     mobileNav.classList.remove("opacity-0");
@@ -46,6 +47,8 @@ const menuHandler = () => {
   }
 };
 
+// Checks the user's authentication status when the page loads.
+// If signed in, fetches and displays the user's account information.
 window.addEventListener("load", async () => {
   const signInUserId = isSignIn();
 
@@ -83,10 +86,12 @@ window.addEventListener("load", async () => {
   }
 });
 
+// Registers logout event listeners for all logout buttons.
 logoutBtns.forEach((logoutBtn) => {
   logoutBtn.addEventListener("click", logoutHandler);
 });
 
+// Toggles the visibility of the user's account information.
 whenUserSignInBtn.addEventListener("click", () => {
   userSignInInfo.classList.toggle("hidden");
 });

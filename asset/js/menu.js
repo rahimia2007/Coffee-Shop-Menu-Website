@@ -3,7 +3,11 @@ import { loadingHandler, productFetch } from "./utils.js";
 const productContainer = document.getElementById("product-container");
 const categoriesContainer = document.getElementById("categories-container");
 
+// Stores the products fetched from the database.
 let products = [];
+
+// Fetches products and categories, then selects the category
+// specified in the URL or defaults to the first available category.
 const fetchHandler = async () => {
   try {
     products = await productFetch();
@@ -39,6 +43,7 @@ const fetchHandler = async () => {
   }
 };
 
+// Filters products by category and renders the matching product cards.
 window.showProduct = (categoryId) => {
   productContainer.innerHTML = "";
   const findProducts = products.filter((product) => {
@@ -92,6 +97,7 @@ window.showProduct = (categoryId) => {
   });
 };
 
+// Displays all available categories and highlights the selected category.
 const showCategories = (categories, categoryId) => {
   categories.forEach((category) => {
     categoriesContainer.insertAdjacentHTML(
@@ -106,6 +112,7 @@ const showCategories = (categories, categoryId) => {
 
   const categoryBtns = categoriesContainer.querySelectorAll("button");
   categoryBtns.forEach((btn) => {
+    // Updates the active category button and synchronizes the selected category with the URL.
     btn.addEventListener("click", () => {
       categoryBtns.forEach((btn) => {
         btn.className =

@@ -28,6 +28,7 @@ const sizeBtns = document.querySelectorAll("#size-btn-wrapper button");
 let productSize = "Regular";
 let productIdShow = null;
 
+// Fetches product data from Supabase for use in the product modal.
 const products = await productFetch();
 
 // Finding a product and displaying its information in a modal.
@@ -63,6 +64,7 @@ window.showProductModal = (productId) => {
   showProductCount();
 };
 
+// Closes the product details modal.
 const hideProductModal = () => {
   productModal.classList.add("hidden");
 };
@@ -129,6 +131,8 @@ productModalCloseBtn.addEventListener("click", hideProductModal);
 productPageBg.addEventListener("click", hideProductModal);
 productPageIncreaseBtn.addEventListener("click", increaseNumberProductPage);
 productPageReductionBtn.addEventListener("click", reductionNumberProductPage);
+
+// Updates the displayed price and selected size when a size option is clicked.
 sizeBtns.forEach((sizeBtn) => {
   sizeBtn.addEventListener("click", async () => {
     let showProduct = products.find((product) => product.id == productIdShow);
@@ -155,6 +159,8 @@ sizeBtns.forEach((sizeBtn) => {
   });
 });
 
+// Displays the existing cart quantity for the selected product and size.
+// Defaults to 1 if the product is not already in the cart.
 const showProductCount = () => {
   const findProduct = cart.find((product) => {
     return product.id === productIdShow && product.size === productSize;
