@@ -8,7 +8,7 @@ const createOneAccountBtn = document.getElementById("create-one-account-btn");
 const signInSection = document.getElementById("sign-in-section");
 const createAccountSection = document.getElementById("create-account-section");
 
-const signInEmail = document.getElementById("");
+const signInEmail = document.getElementById("sign-in-email");
 const signInPassword = document.getElementById("sign-in-password");
 
 const createAccountFullName = document.getElementById(
