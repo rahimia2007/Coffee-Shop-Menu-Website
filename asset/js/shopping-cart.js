@@ -604,7 +604,7 @@ const finallyCheckout = async () => {
           );
         });
 
-        localStorage.clear();
+        localStorage.removeItem("cart");
         cart.splice(0, cart.length);
         showCurrentOrderProduct();
         hideCheckoutModal();
