@@ -553,7 +553,7 @@ const finallyCheckout = async () => {
     const [newDeliveryDetails] = await newDeliveryDetailsRes.json();
 
     if (newDeliveryDetails) {
-      const signInUser = isSignIn();
+      const signInUser = await isSignIn();
       // set Orders to server
       const orders = {
         customer_id: signInUser,
@@ -579,30 +579,31 @@ const finallyCheckout = async () => {
 
       if (newOrders) {
         // add Cart Product to server
-        cart.forEach(async (product) => {
-          const newProduct = {
-            order_id: newOrders.id,
-            product_id: product.id,
-            quantity: +product.quantity,
-            size: product.size,
-            unit_price: product.price,
-          };
-
-          await fetch(
-            "https://bqpbxsyxslyednegacov.supabase.co/rest/v1/order_items",
-            {
-              method: "POST",
-              headers: {
-                apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
-                Authorization:
-                  " Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
-                "Content-Type": "application/json",
-                Prefer: "return=minimal",
+        await Promise.all(
+          cart.map(async (product) => {
+            const newProduct = {
+              order_id: newOrders.id,
+              product_id: product.id,
+              quantity: +product.quantity,
+              size: product.size,
+              unit_price: product.price,
+            };
+            await fetch(
+              "https://bqpbxsyxslyednegacov.supabase.co/rest/v1/order_items",
+              {
+                method: "POST",
+                headers: {
+                  apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+                  Authorization:
+                    " Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+                  "Content-Type": "application/json",
+                  Prefer: "return=minimal",
+                },
+                body: JSON.stringify(newProduct),
               },
-              body: JSON.stringify(newProduct),
-            },
-          );
-        });
+            );
+          }),
+        );
 
         localStorage.removeItem("cart");
         cart.splice(0, cart.length);
