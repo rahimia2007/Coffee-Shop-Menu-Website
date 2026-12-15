@@ -21,6 +21,20 @@ const productFetch = async () => {
   return await productResponse.json();
 };
 
+const usersFetch = async () => {
+  const userResponse = await fetch(
+    `https://bqpbxsyxslyednegacov.supabase.co/rest/v1/users?select=*`,
+    {
+      headers: {
+        apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+        Authorization: "Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+      },
+    },
+  );
+
+  return await userResponse.json();
+};
+
 // Display a temporary message to the user
 const showAccessModal = (icon, title, description) => {
   accessModalIcon.innerHTML = `<i data-lucide=${icon} class='w-8 h-8 text-primary'></i>`;
@@ -35,7 +49,7 @@ const showAccessModal = (icon, title, description) => {
 };
 
 // Checking user login status
-const isSignIn = () => {
+const isSignIn = async () => {
   const userIdCookies = document.cookie.split("; ");
   let userId = null;
   userIdCookies.some((userIdCookie) => {
@@ -45,7 +59,15 @@ const isSignIn = () => {
     }
   });
 
-  return userId;
+  const users = await usersFetch();
+
+  const isUser = users.some((user) => {
+    return user.id === userId;
+  });
+
+  if (isUser) {
+    return userId;
+  }
 };
 
 // Clears the user's authentication cookie
@@ -87,6 +109,7 @@ let cart = getCartFromLocalStorage() ?? [];
 
 export {
   productFetch,
+  usersFetch,
   showAccessModal,
   isSignIn,
   logoutHandler,

@@ -1,4 +1,4 @@
-import { isSignIn, logoutHandler } from "./utils.js";
+import { isSignIn, logoutHandler, usersFetch } from "./utils.js";
 
 const menuToggle = document.getElementById("menu-toggle");
 const mobileNav = document.getElementById("mobile-nav");
@@ -58,17 +58,7 @@ window.addEventListener("load", async () => {
     whenUserSignInBtn.classList.add("md:flex");
     userMobileSignInInfo.classList.remove("hidden");
 
-    const userResponse = await fetch(
-      `https://bqpbxsyxslyednegacov.supabase.co/rest/v1/users?id=eq.${signInUserId}`,
-      {
-        headers: {
-          apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
-          Authorization:
-            "Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
-        },
-      },
-    );
-    const user = await userResponse.json();
+    const user = await usersFetch();
     whenUserSignInName.innerHTML = user[0].full_name;
     whenUserSignInNameFirstLetterEls.forEach(
       (whenUserSignInNameFirstLetter) => {
