@@ -94,7 +94,7 @@ const showPastOrders = async () => {
   currentOrderBtn.className =
     "flex-1 py-2 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
 
-  const signInUser = isSignIn();
+  const signInUser = await isSignIn();
   const pastOrdersRes = await fetch(
     `https://bqpbxsyxslyednegacov.supabase.co/rest/v1/orders?customer_id=eq.${signInUser}`,
     {

@@ -77,8 +77,8 @@ const logoutHandler = () => {
 };
 
 // To check whether or not the user is logged in
-const executeOrLogin = (callback) => {
-  if (isSignIn()) {
+const executeOrLogin = async (callback) => {
+  if (await isSignIn()) {
     callback();
   } else {
     showSignInModal();

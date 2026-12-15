@@ -50,7 +50,7 @@ const menuHandler = () => {
 // Checks the user's authentication status when the page loads.
 // If signed in, fetches and displays the user's account information.
 window.addEventListener("load", async () => {
-  const signInUserId = isSignIn();
+  const signInUserId = await isSignIn();
 
   if (signInUserId) {
     showSignInBtns[0].classList.remove("md:flex");
