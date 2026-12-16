@@ -26,7 +26,7 @@ const addToCartTotalPrice = document.getElementById("add-to-cart-total-price");
 const sizeBtns = document.querySelectorAll("#size-btn-wrapper button");
 
 let productSize = "Regular";
-let productIdShow = null;
+let productShow = null;
 
 // Fetches product data from Supabase for use in the product modal.
 const products = await productFetch();
@@ -34,25 +34,23 @@ const products = await productFetch();
 // Finding a product and displaying its information in a modal.
 window.showProductModal = (productId) => {
   productSize = "Regular";
-  productIdShow = productId;
+  productShow = products.find((product) => product.id === productId);
+
   productModal.classList.remove("hidden");
-  const findProduct = products.find((product) => {
-    return product.id == productId;
-  });
 
   productPageImg.setAttribute(
     "src",
-    `/asset/img/product-img/${findProduct.image_url}`,
+    `/asset/img/product-img/${productShow.image_url}`,
   );
-  productPageTitle.textContent = findProduct.name;
-  productPageDescription.textContent = findProduct.description;
-  productPagePrice.textContent = findProduct.price;
+  productPageTitle.textContent = productShow.name;
+  productPageDescription.textContent = productShow.description;
+  productPagePrice.textContent = productShow.price;
   addToCartBtn.setAttribute(
     "onclick",
-    `addToCart(${JSON.stringify(findProduct)})`,
+    `addToCart(${JSON.stringify(productShow)})`,
   );
 
-  addToCartTotalPrice.textContent = Number(findProduct.price).toFixed(2);
+  addToCartTotalPrice.textContent = Number(productShow.price).toFixed(2);
 
   sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
@@ -71,7 +69,16 @@ const hideProductModal = () => {
 
 // Increase product quantity in the shopping cart
 const increaseNumberProductPage = () => {
-  const productPrice = Number(productPagePrice.textContent);
+  let productPrice = 0;
+
+  if (productSize === "Small") {
+    productPrice = +productShow.price - 0.5;
+  } else if (productSize === "Large") {
+    productPrice = +productShow.price + 0.75;
+  } else {
+    productPrice = productShow.price;
+  }
+
   if (productPageNumber.textContent <= 9) {
     productPageNumber.textContent = Number(productPageNumber.textContent) + 1;
     addToCartTotalPrice.textContent = (
@@ -82,7 +89,16 @@ const increaseNumberProductPage = () => {
 
 // Decrease product quantity in the shopping cart
 const reductionNumberProductPage = () => {
-  const productPrice = Number(productPagePrice.textContent);
+  let productPrice = 0;
+
+  if (productSize === "Small") {
+    productPrice = +productShow.price - 0.5;
+  } else if (productSize === "Large") {
+    productPrice = +productShow.price + 0.75;
+  } else {
+    productPrice = productShow.price;
+  }
+
   if (productPageNumber.textContent != 1) {
     productPageNumber.textContent = Number(productPageNumber.textContent) - 1;
     addToCartTotalPrice.textContent = (
@@ -135,7 +151,7 @@ productPageReductionBtn.addEventListener("click", reductionNumberProductPage);
 // Updates the displayed price and selected size when a size option is clicked.
 sizeBtns.forEach((sizeBtn) => {
   sizeBtn.addEventListener("click", async () => {
-    let showProduct = products.find((product) => product.id == productIdShow);
+    let showProduct = products.find((product) => product.id == productShow.id);
 
     if (sizeBtn.textContent.includes("Small")) {
       addToCartTotalPrice.textContent = (showProduct.price - 0.5).toFixed(2);
@@ -163,7 +179,7 @@ sizeBtns.forEach((sizeBtn) => {
 // Defaults to 1 if the product is not already in the cart.
 const showProductCount = () => {
   const findProduct = cart.find((product) => {
-    return product.id === productIdShow && product.size === productSize;
+    return product.id === productShow.id && product.size === productSize;
   });
   if (findProduct) {
     productPageNumber.textContent = findProduct.quantity;
