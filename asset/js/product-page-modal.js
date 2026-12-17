@@ -50,8 +50,6 @@ window.showProductModal = (productId) => {
     `addToCart(${JSON.stringify(productShow)})`,
   );
 
-  addToCartTotalPrice.textContent = Number(productShow.price).toFixed(2);
-
   sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
       "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
@@ -59,7 +57,12 @@ window.showProductModal = (productId) => {
 
   sizeBtns[1].className =
     "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background";
-  showProductCount();
+
+  productPageNumber.textContent = showProductCount();
+
+  addToCartTotalPrice.textContent = (
+    Number(productShow.price) * showProductCount()
+  ).toFixed(2);
 };
 
 // Closes the product details modal.
@@ -154,14 +157,22 @@ sizeBtns.forEach((sizeBtn) => {
     let showProduct = products.find((product) => product.id == productShow.id);
 
     if (sizeBtn.textContent.includes("Small")) {
-      addToCartTotalPrice.textContent = (showProduct.price - 0.5).toFixed(2);
       productSize = "Small";
+      addToCartTotalPrice.textContent = (
+        (showProduct.price - 0.5) *
+        showProductCount()
+      ).toFixed(2);
     } else if (sizeBtn.textContent.includes("Large")) {
-      addToCartTotalPrice.textContent = (+showProduct.price + 0.75).toFixed(2);
       productSize = "Large";
+      addToCartTotalPrice.textContent = (
+        (+showProduct.price + 0.75) *
+        showProductCount()
+      ).toFixed(2);
     } else {
-      addToCartTotalPrice.textContent = Number(showProduct.price).toFixed(2);
       productSize = "Regular";
+      addToCartTotalPrice.textContent = (
+        Number(showProduct.price) * showProductCount()
+      ).toFixed(2);
     }
 
     sizeBtns.forEach((sizeBtn) => {
@@ -171,7 +182,7 @@ sizeBtns.forEach((sizeBtn) => {
     sizeBtn.className =
       "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background";
 
-    showProductCount();
+    productPageNumber.textContent = showProductCount();
   });
 });
 
@@ -182,9 +193,9 @@ const showProductCount = () => {
     return product.id === productShow.id && product.size === productSize;
   });
   if (findProduct) {
-    productPageNumber.textContent = findProduct.quantity;
+    return findProduct.quantity;
   } else {
-    productPageNumber.textContent = 1;
+    return 1;
   }
 };
 export { cart };
