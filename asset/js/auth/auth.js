@@ -1,5 +1,5 @@
 import { showAccessModal } from "../utils.js";
-import { hideSignInModal } from "../sign-in-modal.js";
+import { hideSignInModal, showSignInModal } from "../sign-in-modal.js";
 
 const signInBtn = document.getElementById("sign-in-btn");
 const signInEmail = document.getElementById("sign-in-email");
@@ -124,6 +124,10 @@ const createAccount = async () => {
         "Account created!",
         "You're all set. Enjoy your visit.",
       );
+
+      setTimeout(() => {
+        showSignInModal();
+      }, 3000);
     }
   } else if (
     !createAccountFullNameValue ||
