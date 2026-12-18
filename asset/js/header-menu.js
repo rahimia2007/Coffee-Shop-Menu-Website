@@ -58,20 +58,26 @@ window.addEventListener("load", async () => {
     whenUserSignInBtn.classList.add("md:flex");
     userMobileSignInInfo.classList.remove("hidden");
 
-    const user = await usersFetch();
-    whenUserSignInName.innerHTML = user[0].full_name;
+    const users = await usersFetch();
+
+    const findUser = users.find((user) => user.id === signInUserId);
+
+    whenUserSignInName.innerHTML = findUser.full_name;
     whenUserSignInNameFirstLetterEls.forEach(
       (whenUserSignInNameFirstLetter) => {
-        whenUserSignInNameFirstLetter.innerHTML = user[0].full_name.slice(0, 1);
+        whenUserSignInNameFirstLetter.innerHTML = findUser.full_name.slice(
+          0,
+          1,
+        );
       },
     );
 
     userSignInNameEls.forEach((userSignInNameEl) => {
-      userSignInNameEl.innerHTML = user[0].full_name;
+      userSignInNameEl.innerHTML = findUser.full_name;
     });
 
     userSignInEmailEls.forEach((userSignInEmailEl) => {
-      userSignInEmailEl.innerHTML = user[0].email;
+      userSignInEmailEl.innerHTML = findUser.email;
     });
   }
 });
