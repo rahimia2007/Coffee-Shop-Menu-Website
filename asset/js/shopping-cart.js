@@ -542,7 +542,7 @@ const finallyCheckout = async () => {
         headers: {
           apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
           Authorization:
-            " Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+            "Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
           "Content-Type": "application/json",
           Prefer: "return=representation",
         },
@@ -567,7 +567,7 @@ const finallyCheckout = async () => {
           headers: {
             apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
             Authorization:
-              " Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+              "Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
             "Content-Type": "application/json",
             Prefer: "return=representation",
           },
@@ -595,7 +595,7 @@ const finallyCheckout = async () => {
                 headers: {
                   apikey: "sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
                   Authorization:
-                    " Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
+                    "Bearer sb_publishable_ktxKs7HPRQ2TLuXndm9hAg_Ls6AAIjJ",
                   "Content-Type": "application/json",
                   Prefer: "return=minimal",
                 },
