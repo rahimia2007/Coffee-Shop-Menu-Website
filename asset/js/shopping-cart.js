@@ -222,7 +222,7 @@ const showPastOrders = async () => {
 
       const orderDate = document.getElementById(`order-date-${order.id}`);
       const pureOrderDate = new Date(order.order_date);
-      orderDate.textContent = `${pureOrderDate.toLocaleDateString("en-US", { month: "long" })} ${pureOrderDate.getDay()} ,${pureOrderDate.getFullYear()}`;
+      orderDate.textContent = `${pureOrderDate.toLocaleDateString("en-US", { month: "long" })} ${pureOrderDate.getDate()} ,${pureOrderDate.getFullYear()}`;
     });
   } else {
     pastOrdersContent.innerHTML =
