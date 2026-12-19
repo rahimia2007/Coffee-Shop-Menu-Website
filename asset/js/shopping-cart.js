@@ -117,7 +117,7 @@ const showPastOrders = async () => {
   );
   const productsPastOrder = await productsPastOrderRes.json();
 
-  pastOrdersContent.innerHTML = "";
+  pastOrdersContent.textContent = "";
   let productForReOrder = [];
   if (allPastOrders.length) {
     allPastOrders.forEach((order) => {
@@ -225,7 +225,7 @@ const showPastOrders = async () => {
       orderDate.textContent = `${pureOrderDate.toLocaleDateString("en-US", { month: "long" })} ${pureOrderDate.getDate()} ,${pureOrderDate.getFullYear()}`;
     });
   } else {
-    pastOrdersContent.innerHTML =
+    pastOrdersContent.textContent =
       "<p class='text-secondary-text'>You haven't made any purchases yet.</p>";
   }
   // For convert icons to SVG
@@ -342,7 +342,7 @@ const showCurrentOrderProduct = () => {
     // For convert icons to SVG
     lucide.createIcons();
   } else {
-    currentOrderContent.innerHTML =
+    currentOrderContent.textContent =
       "<p class='text-secondary-text'>You haven't added any products to the shopping cart.</p>";
     priceTotalContent.classList.add("hidden");
   }
@@ -418,15 +418,15 @@ const showCheckoutModal = () => {
     productLength += +product.quantity;
     totalPrice += +product.price * +product.quantity;
   });
-  checkoutHeaderProductLength.innerHTML = `
+  checkoutHeaderProductLength.textContent = `
     ${productLength} item ·
     <span class="font-dmmono text-primary">$${totalPrice.toFixed(2)}</span>`;
 
-  checkoutFooterProductPrice.innerHTML = `$${totalPrice.toFixed(2)}`;
+  checkoutFooterProductPrice.textContent = `$${totalPrice.toFixed(2)}`;
 
-  checkoutFooterProductLength.innerHTML = `${productLength} item`;
+  checkoutFooterProductLength.textContent = `${productLength} item`;
 
-  checkoutBtn.innerHTML = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
+  checkoutBtn.textContent = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
 
   showTablesInList();
 };
@@ -458,9 +458,9 @@ const changeToDineIn = () => {
 
   taxAmount = 0;
 
-  tax.innerHTML = `Incl. ${taxAmount}% tax`;
+  tax.textContent = `Incl. ${taxAmount}% tax`;
 
-  checkoutBtn.innerHTML = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
+  checkoutBtn.textContent = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
 };
 
 // Change the ordering method to takeout.
@@ -480,9 +480,9 @@ const changeToTakeout = () => {
 
   taxAmount = 8.75;
 
-  tax.innerHTML = `Incl. ${taxAmount}% packaging fee`;
+  tax.textContent = `Incl. ${taxAmount}% packaging fee`;
 
-  checkoutBtn.innerHTML = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
+  checkoutBtn.textContent = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
 
   // To return to the default value
   showTablesInList();
@@ -502,7 +502,7 @@ const showTablesInList = async () => {
   const tables = await tableResponse.json();
   const emptyTables = tables.filter((table) => table.is_empty === true);
 
-  dineInInput.innerHTML = "";
+  dineInInput.textContent = "";
 
   if (emptyTables.length) {
     dineInInput.insertAdjacentHTML(

@@ -36,8 +36,8 @@ const showSignInModal = () => {
     mobileNav.classList.add("h-0");
     mobileNav.classList.add("-translate-y-96");
 
-    menuToggle.innerHTML = "";
-    menuToggle.innerHTML = `<i data-lucide="menu" class="w-4 h-4"></i> `;
+    menuToggle.textContent = "";
+    menuToggle.textContent = `<i data-lucide="menu" class="w-4 h-4"></i> `;
 
     // For convert icons to SVG
     lucide.createIcons();

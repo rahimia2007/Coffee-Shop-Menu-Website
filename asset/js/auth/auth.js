@@ -71,13 +71,13 @@ const signIn = async () => {
     }
   } else if (!signInEmailValue || !signInPasswordValue) {
     signInErrorMessage.classList.remove("hidden");
-    signInErrorMessage.innerHTML = "Please fill in all required fields.";
+    signInErrorMessage.textContent = "Please fill in all required fields.";
   } else if (!emailRejex.test(signInEmailValue)) {
     signInErrorMessage.classList.remove("hidden");
-    signInErrorMessage.innerHTML = "Please enter the email correctly.";
+    signInErrorMessage.textContent = "Please enter the email correctly.";
   } else if (!passwordRejex.test(signInPasswordValue)) {
     signInErrorMessage.classList.remove("hidden");
-    signInErrorMessage.innerHTML = "Password must be at least 6 characters.";
+    signInErrorMessage.textContent = "Password must be at least 6 characters.";
   }
 };
 
@@ -136,21 +136,21 @@ const createAccount = async () => {
     !createAccountConfirmPasswordValue
   ) {
     createAccountErrorMessage.classList.remove("hidden");
-    createAccountErrorMessage.innerHTML = "Please fill in all required fields.";
+    createAccountErrorMessage.textContent = "Please fill in all required fields.";
   } else if (!fullNameRejex.test(createAccountFullNameValue)) {
     createAccountErrorMessage.classList.remove("hidden");
-    createAccountErrorMessage.innerHTML =
+    createAccountErrorMessage.textContent =
       "Please enter the full name correctly.";
   } else if (!emailRejex.test(createAccountEmailValue)) {
     createAccountErrorMessage.classList.remove("hidden");
-    createAccountErrorMessage.innerHTML = "Please enter the email correctly.";
+    createAccountErrorMessage.textContent = "Please enter the email correctly.";
   } else if (!passwordRejex.test(createAccountPasswordValue)) {
     createAccountErrorMessage.classList.remove("hidden");
-    createAccountErrorMessage.innerHTML =
+    createAccountErrorMessage.textContent =
       "Password must be at least 6 characters.";
   } else if (createAccountPasswordValue !== createAccountConfirmPasswordValue) {
     createAccountErrorMessage.classList.remove("hidden");
-    createAccountErrorMessage.innerHTML = "Passwords do not match.";
+    createAccountErrorMessage.textContent = "Passwords do not match.";
   }
 };
 

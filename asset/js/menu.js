@@ -45,7 +45,7 @@ const fetchHandler = async () => {
 
 // Filters products by category and renders the matching product cards.
 window.showProduct = (categoryId) => {
-  productContainer.innerHTML = "";
+  productContainer.textContent = "";
   const findProducts = products.filter((product) => {
     return product.category_id === categoryId;
   });

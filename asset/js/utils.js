@@ -37,10 +37,10 @@ const usersFetch = async () => {
 
 // Display a temporary message to the user
 const showAccessModal = (icon, title, description) => {
-  accessModalIcon.innerHTML = `<i data-lucide=${icon} class='w-8 h-8 text-primary'></i>`;
+  accessModalIcon.textContent = `<i data-lucide=${icon} class='w-8 h-8 text-primary'></i>`;
   lucide.createIcons();
-  accessModalTitle.innerHTML = title;
-  accessModalDescription.innerHTML = description;
+  accessModalTitle.textContent = title;
+  accessModalDescription.textContent = description;
   accessModal.classList.remove("hidden");
 
   setTimeout(() => {

@@ -27,8 +27,8 @@ const menuHandler = () => {
     mobileNav.classList.remove("-translate-y-96");
     mobileNav.classList.add("-translate-x-0");
 
-    menuToggle.innerHTML = "";
-    menuToggle.innerHTML = `<i data-lucide="x" class="w-4 h-4"></i>`;
+    menuToggle.textContent = "";
+    menuToggle.textContent = `<i data-lucide="x" class="w-4 h-4"></i>`;
 
     // For convert icons to SVG
     lucide.createIcons();
@@ -39,8 +39,8 @@ const menuHandler = () => {
     mobileNav.classList.add("h-0");
     mobileNav.classList.add("-translate-y-96");
 
-    menuToggle.innerHTML = "";
-    menuToggle.innerHTML = `<i data-lucide="menu" class="w-4 h-4"></i> `;
+    menuToggle.textContent = "";
+    menuToggle.textContent = `<i data-lucide="menu" class="w-4 h-4"></i> `;
 
     // For convert icons to SVG
     lucide.createIcons();
@@ -62,10 +62,10 @@ window.addEventListener("load", async () => {
 
     const findUser = users.find((user) => user.id === signInUserId);
 
-    whenUserSignInName.innerHTML = findUser.full_name;
+    whenUserSignInName.textContent = findUser.full_name;
     whenUserSignInNameFirstLetterEls.forEach(
       (whenUserSignInNameFirstLetter) => {
-        whenUserSignInNameFirstLetter.innerHTML = findUser.full_name.slice(
+        whenUserSignInNameFirstLetter.textContent = findUser.full_name.slice(
           0,
           1,
         );
@@ -73,11 +73,11 @@ window.addEventListener("load", async () => {
     );
 
     userSignInNameEls.forEach((userSignInNameEl) => {
-      userSignInNameEl.innerHTML = findUser.full_name;
+      userSignInNameEl.textContent = findUser.full_name;
     });
 
     userSignInEmailEls.forEach((userSignInEmailEl) => {
-      userSignInEmailEl.innerHTML = findUser.email;
+      userSignInEmailEl.textContent = findUser.email;
     });
   }
 });

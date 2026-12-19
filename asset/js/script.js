@@ -26,8 +26,8 @@ const weekDaysHandeler = (() => {
   const nowTime = new Date().getHours();
 
   dayEls.forEach((day) => {
-    if (day.innerHTML === weekDays[today].name) {
-      day.innerHTML += `<span class="ml-2 text-xs font-dmmono opacity-60">(today)</span>`;
+    if (day.textContent === weekDays[today].name) {
+      day.textContent += `<span class="ml-2 text-xs font-dmmono opacity-60">(today)</span>`;
       day.className = "text-sm font-medium text-primary";
       const workHoursEls = day.nextElementSibling;
       workHoursEls.className = "text-sm font-dmmono text-primary-text";
@@ -35,7 +35,7 @@ const weekDaysHandeler = (() => {
         weekDays[today].workingHoursStart < nowTime &&
         nowTime < weekDays[today].workingHoursEnd
       ) {
-        openClosedStatusText.innerHTML =
+        openClosedStatusText.textContent =
           "Currently open · We look forward to seeing you";
         openClosedStatusCircle.classList.remove("bg-[#f87171]");
         openClosedStatusCircle.classList.add("bg-[#09be4b]");
