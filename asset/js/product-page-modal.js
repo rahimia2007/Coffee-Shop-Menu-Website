@@ -36,33 +36,35 @@ window.showProductModal = (productId) => {
   productSize = "Regular";
   productShow = products.find((product) => product.id === productId);
 
-  productModal.classList.remove("hidden");
+  if (productShow) {
+    productModal.classList.remove("hidden");
 
-  productPageImg.setAttribute(
-    "src",
-    `/asset/img/product-img/${productShow.image_url}`,
-  );
-  productPageTitle.textContent = productShow.name;
-  productPageDescription.textContent = productShow.description;
-  productPagePrice.textContent = productShow.price;
-  addToCartBtn.setAttribute(
-    "onclick",
-    `addToCart(${JSON.stringify(productShow)})`,
-  );
+    productPageImg.setAttribute(
+      "src",
+      `/asset/img/product-img/${productShow.image_url}`,
+    );
+    productPageTitle.textContent = productShow.name;
+    productPageDescription.textContent = productShow.description;
+    productPagePrice.textContent = productShow.price;
+    addToCartBtn.setAttribute(
+      "onclick",
+      `addToCart(${JSON.stringify(productShow)})`,
+    );
 
-  sizeBtns.forEach((sizeBtn) => {
-    sizeBtn.className =
-      "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
-  });
+    sizeBtns.forEach((sizeBtn) => {
+      sizeBtn.className =
+        "py-2.5 rounded-xl text-sm font-medium transition-all bg-cards text-secondary-text";
+    });
 
-  sizeBtns[1].className =
-    "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background";
+    sizeBtns[1].className =
+      "py-2.5 rounded-xl text-sm font-medium transition-all bg-primary text-background";
 
-  productPageNumber.textContent = showProductCount();
+    productPageNumber.textContent = showProductCount();
 
-  addToCartTotalPrice.textContent = (
-    Number(productShow.price) * showProductCount()
-  ).toFixed(2);
+    addToCartTotalPrice.textContent = (
+      Number(productShow.price) * showProductCount()
+    ).toFixed(2);
+  }
 };
 
 // Closes the product details modal.
