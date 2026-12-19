@@ -418,7 +418,7 @@ const showCheckoutModal = () => {
     productLength += +product.quantity;
     totalPrice += +product.price * +product.quantity;
   });
-  checkoutHeaderProductLength.textContent = `
+  checkoutHeaderProductLength.innerHTML = `
     ${productLength} item ·
     <span class="font-dmmono text-primary">$${totalPrice.toFixed(2)}</span>`;
 
@@ -426,7 +426,7 @@ const showCheckoutModal = () => {
 
   checkoutFooterProductLength.textContent = `${productLength} item`;
 
-  checkoutBtn.textContent = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
+  checkoutBtn.textContent = `Place Order · $${(totalPrice + (totalPrice * taxAmount) / 100).toFixed(2)}`;
 
   showTablesInList();
 };
@@ -460,7 +460,7 @@ const changeToDineIn = () => {
 
   tax.textContent = `Incl. ${taxAmount}% tax`;
 
-  checkoutBtn.textContent = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
+  checkoutBtn.textContent = `Place Order · $${(totalPrice + (totalPrice * taxAmount) / 100).toFixed(2)}`;
 };
 
 // Change the ordering method to takeout.
@@ -482,7 +482,7 @@ const changeToTakeout = () => {
 
   tax.textContent = `Incl. ${taxAmount}% packaging fee`;
 
-  checkoutBtn.textContent = `Place Order · $${(totalPrice - (totalPrice * taxAmount) / 100).toFixed(2)}`;
+  checkoutBtn.textContent = `Place Order · $${(totalPrice + (totalPrice * taxAmount) / 100).toFixed(2)}`;
 
   // To return to the default value
   showTablesInList();
